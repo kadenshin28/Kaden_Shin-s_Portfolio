@@ -5,46 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kaden Shin</title>
   <link rel="stylesheet" href="style.css">
+<style>
+  .carousel { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .carousel ul { flex: 0 1 354px; min-width: 0; display: flex; gap: 12px; overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; padding: 10px 0; }
+  .carousel li { box-sizing: border-box; flex: 0 0 110px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 4px; background: white; color: #222; border-radius: 16px; font-size: 0.9rem; }
+  .carousel img { width: 52px; height: 52px; }
+  .carousel span { font-size: 42px; line-height: 52px; }
+  .carousel button { flex: 0 0 36px; height: 36px; border: none; border-radius: 50%; background: #4f46e5; color: white; font-size: 22px; cursor: pointer; }
+</style>
 </head>
 <body>
   <header>
     <a href="index.html#home">Home</a>
     <a href="index.html#skills">My Skills</a>
     <a href="index.html#projects">My Projects</a>
-    <a class="right" href="resume.pdf" target="_blank">Resume</a>
+    <a class="right" href="resume.pdf" download="Kaden_Shin_Resume.pdf">Resume</a>
     <a href="index.html#contact">Contact Me</a>
   </header>
 
-<section id="home" class="about">
-  <div class="card">
-    <img class="photo" src="me.jpg" alt="Kaden Shin">
-    <h1>Hi, I'm Kaden Shin</h1>
-     <p>Born and raised in Washington, I'm a rising Computer Science &amp; Software Engineering senior at The University of Washington Bothell🐺💜💛 with a minor in Data Science expecting to graduate in December 2027. 
-    I have a passion for software engineering, UI/UX design, and AI. Welcome to my portfolio, where you'll see the projects
-  and skills that I will showcase. Let's create something amazing together!</p>  </div>
-</section>
+  <section id="home" class="about">
+    <div class="card">
+      <img class="photo" src="me.jpg" alt="Kaden Shin">
+      <h1>Hi, I'm Kaden Shin</h1>
+      <p>Born and raised in Washington, I'm a rising Computer Science &amp; Software Engineering senior at The University of Washington Bothell🐺💜💛 with a minor in Data Science expecting to graduate in December 2027. I have a passion for software engineering, UI/UX design, and AI. Welcome to my portfolio, where you'll see the projects and skills that I will showcase. Let's create something amazing together!</p>
+    </div>
+  </section>
 
   <section id="skills">
     <h2>My Skills</h2>
-    <p>As a Compuiter Science major, I've developed a strong foundation in: <br>
-      • Programming <br>
-      • Data Structures and Algorithms<br>
-      • Software Engineering<br>
-      • Computer Systems<br>
-      • Database Design<br>
-      • AI Integration<br>
-      • Operating Systems<br>
-    </p>
-    <p>My experience includes:<br>
-      • Developing web applications<br>
-      • Performing visual data analysis<br>
-      • Collaborating in Agile development environments<br>
-      • Using Git and GitHub for version control<br>
-</p>
-  <h2>Programming Languages (by proficiency)</h2>
-    <p>C++, Java, Python, JavaScript, TypeScript</p>
-     <h2>Frameworks & Tools</h2>
-     <p>Next.js, React, TypeScript, Tailwind CSS, Git/GitHub, Vercel, Power BI, Excel</p>
+    <p>As a Computer Science major, I've developed a strong foundation in programming, data structures and algorithms, software engineering, computer systems, database design, AI integration, and operating systems.</p>
+
+    <h3>Languages (by proficiency)</h3>
+    <div class="carousel">
+      <button onclick="this.nextElementSibling.scrollBy({left: -200})">‹</button>
+      <ul>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="">C++</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="">Java</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">Python</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="">JavaScript</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="">TypeScript</li>
+      </ul>
+      <button onclick="this.previousElementSibling.scrollBy({left: 200})">›</button>
+    </div>
+
+    <h3>Frameworks &amp; Tools</h3>
+    <div class="carousel">
+      <button onclick="this.nextElementSibling.scrollBy({left: -200})">‹</button>
+      <ul>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="">Next.js</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">React</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="">Tailwind CSS</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="">Git</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="">GitHub</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="">Vercel</li>
+        <li><span>📊</span>Power BI</li>
+        <li><span>📗</span>Excel</li>
+      </ul>
+      <button onclick="this.previousElementSibling.scrollBy({left: 200})">›</button>
+    </div>
   </section>
 
   <section id="projects">
@@ -55,7 +73,15 @@
 
   <section id="contact">
     <h2>Contact Me</h2>
-    <a href="mailto:Kadenshin28@gmail.com">Kadenshin28@gmail.com</a>
+    <a class="button" href="mailto:Kadenshin28@gmail.com">Email Me</a>
+    <a class="button" href="https://www.linkedin.com/in/kadenshin28/">Connect with me on LinkedIn</a>
+    <a class="button" href="https://uw.joinhandshake.com/profiles/z6657c">See me on Handshake</a>
   </section>
+
+  <div id="stars"></div>
+  <div id="moon"></div>
+  <div id="sun"></div>
+  <div class="shooting-star"></div>
+  <script src="script.js"></script>
 </body>
 </html>
