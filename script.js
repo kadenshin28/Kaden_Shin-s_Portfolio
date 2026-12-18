@@ -45,3 +45,18 @@ document.querySelectorAll(".skills").forEach((list) => {
     makeArrow("›", "Scroll right", 1)
   );
 });
+document.querySelectorAll(".carousel").forEach((carousel) => {
+  const list = carousel.querySelector("ul");
+  const [leftBtn, rightBtn] = carousel.querySelectorAll("button");
+
+  function updateArrows() {
+    const canGoLeft = list.scrollLeft > 1;
+    const canGoRight = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
+    leftBtn.style.visibility = canGoLeft ? "visible" : "hidden";
+    rightBtn.style.visibility = canGoRight ? "visible" : "hidden";
+  }
+
+  list.addEventListener("scroll", updateArrows);
+  window.addEventListener("resize", updateArrows);
+  updateArrows();
+});

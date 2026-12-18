@@ -5,12 +5,136 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AuxParty | Kaden Shin</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #070612;
+      background-image:
+        radial-gradient(ellipse 70% 30% at 50% 100%, rgba(240, 200, 120, 0.25), transparent 70%),
+        linear-gradient(to bottom, #03020a 0%, #0d0b24 45%, #1f1a3d 80%, #3a2f4f 100%);
+      background-size: 100% 100%, 100% 100%;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fdf3dc;
+    }
+
+    article {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    #sky, #saturn {
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    #sky { inset: 0; }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      50% { opacity: 0.2; }
+    }
+
+    #saturn {
+      top: 8%;
+      right: 4%;
+      width: 340px;
+      height: 340px;
+      transform: rotate(-20deg);
+    }
+
+    /* the planet body */
+    #saturn .planet {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 170px;
+      height: 170px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.0) 0 12px,
+          rgba(120, 80, 30, 0.22) 12px 18px,
+          rgba(255, 240, 200, 0.12) 18px 26px
+        ),
+        radial-gradient(circle at 35% 30%, #f5deaa, #d9b878 50%, #8f6c3a 100%);
+      box-shadow: inset -35px -20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* back half of the ring, hidden behind the planet */
+    #saturn .ring-back,
+    #saturn .ring-front {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      height: 90px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 14px solid rgba(232, 205, 150, 0.75);
+      box-shadow:
+        0 0 0 6px rgba(200, 170, 120, 0.35),
+        inset 0 0 0 6px rgba(200, 170, 120, 0.35);
+      box-sizing: border-box;
+    }
+
+    #saturn .ring-back { z-index: 0; }
+
+    /* front half of the ring: only the bottom half shows, so it crosses in front of the planet */
+    #saturn .ring-front {
+      z-index: 2;
+      clip-path: inset(50% 0 0 0);
+    }
+
+    #saturn .planet { z-index: 1; }
+
+    @media (max-width: 600px) {
+      #saturn { width: 200px; height: 200px; }
+      #saturn .planet { width: 100px; height: 100px; }
+      #saturn .ring-back, #saturn .ring-front {
+        width: 200px;
+        height: 54px;
+        border-width: 8px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <a class="button" href="index.html">Back</a>
+
+  <div id="sky"></div>
+  <div id="saturn">
+    <div class="ring-back"></div>
+    <div class="planet"></div>
+    <div class="ring-front"></div>
+  </div>
+  <script>
+    const sky = document.getElementById("sky");
+    for (let i = 0; i < 140; i++) {
+      const s = document.createElement("div");
+      const size = Math.random() * 2 + 1;
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.width = s.style.height = size + "px";
+      s.style.opacity = Math.random() * 0.6 + 0.4;
+      s.style.animationDelay = Math.random() * 3 + "s";
+      sky.appendChild(s);
+    }
+  </script>
 
   <article>
     <h1>AuxParty</h1>
+     <a class="button" href="https://github.com/kadenshin28/AuxParty">Repository</a>
+ 
     <p>A social music app that turns your Spotify listening into stats and a game you can play with friends.</p>
 
     <h2>Listening stats</h2>
@@ -23,6 +147,18 @@
 
     <h2>Trivia game</h2>
     <p>Invite friends and answer prompts with a song before time runs out. The less popular your pick, the more points you earn, and a live leaderboard tracks the scores.</p>
+    <h2>Tech Stack</h2>
+    <ul>
+<li>Next.js 16 (App Router) and TypeScript (full-stack framework)</li>
+<li>React components for the frontend (Feed.tsx, ProfileStats.tsx)</li>
+<li>Next.js API routes for the backend (/api/spotify/login, /api/spotify/callback, /api/stats)</li>
+<li>Spotify Web API for authentication, listening stats, recently played, and artist data</li>
+<li>proxy.ts for Spotify token refresh so users stay connected</li>
+<li>Firebase Firestore via firebase-admin (server-side) for profiles and game data</li>
+<li>Vercel for deployment from GitHub</li>
+    </ul>
   </article>
+  <a class="button" href="index.html">Back</a>
+
 </body>
 </html>

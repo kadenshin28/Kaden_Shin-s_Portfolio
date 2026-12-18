@@ -12,6 +12,30 @@
   .carousel img { width: 52px; height: 52px; }
   .carousel span { font-size: 42px; line-height: 52px; }
   .carousel button { flex: 0 0 36px; height: 36px; border: none; border-radius: 50%; background: #4f46e5; color: white; font-size: 22px; cursor: pointer; }
+
+  .carousel button {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 25% 30%, rgba(255,255,255,0.95) 0 1px, transparent 2px),
+      radial-gradient(circle at 70% 65%, rgba(255,255,255,0.8) 0 1px, transparent 2px),
+      radial-gradient(circle at 80% 25%, rgba(255,255,255,0.6) 0 1px, transparent 2px),
+      radial-gradient(circle at 30% 80%, rgba(236,72,153,0.7), transparent 55%),
+      radial-gradient(circle at 75% 20%, rgba(59,130,246,0.8), transparent 55%),
+      linear-gradient(135deg, #1e1b4b, #4c1d95 60%, #7c3aed);
+    border: 1px solid rgba(196, 181, 253, 0.5);
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.6), inset 0 0 8px rgba(255, 255, 255, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .carousel button:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.9), 0 0 40px rgba(59, 130, 246, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+
+  .carousel button:active { transform: scale(0.95); }
 </style>
 </head>
 <body>
@@ -27,7 +51,7 @@
     <div class="card">
       <img class="photo" src="me.jpg" alt="Kaden Shin">
       <h1>Hi, I'm Kaden Shin</h1>
-      <p>Born and raised in Washington, I'm a rising Computer Science &amp; Software Engineering senior at The University of Washington Bothell🐺💜💛 with a minor in Data Science expecting to graduate in December 2027. I have a passion for software engineering, UI/UX design, and AI. Welcome to my portfolio, where you'll see the projects and skills that I will showcase. Let's create something amazing together!</p>
+      <p>Born and raised in Washington, I'm a rising Computer Science &amp; Software Engineering senior at The University of Washington Bothell🐺💜💛 with a minor in Data Science expecting to graduate in December 2027. I have a passion for software engineering, UI/UX design, and AI. Welcome to my portfolio, where you'll see the projects and skills that I will showcase. Let's reach for the stars and create something out of this world!</p>
     </div>
   </section>
 

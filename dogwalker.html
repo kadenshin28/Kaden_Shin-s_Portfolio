@@ -5,12 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DogWalker| Kaden Shin</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #12030a;
+      background-image:
+        radial-gradient(ellipse 70% 30% at 50% 100%, rgba(255, 150, 80, 0.35), transparent 70%),
+        linear-gradient(to bottom, #05010a 0%, #2a0904 45%, #5a1a0c 80%, #8a2e10 100%);
+      background-size: 100% 100%, 100% 100%;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff1e6;
+    }
+
+    article {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    #sky, #mars {
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    #sky { inset: 0; }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      50% { opacity: 0.2; }
+    }
+
+    #mars {
+      top: 6%;
+      right: 6%;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(120, 40, 15, 0.55) 0 14%, transparent 15%),
+        radial-gradient(circle at 62% 28%, rgba(90, 25, 10, 0.5) 0 10%, transparent 11%),
+        radial-gradient(circle at 55% 62%, rgba(130, 50, 20, 0.5) 0 18%, transparent 19%),
+        radial-gradient(circle at 25% 70%, rgba(255, 190, 140, 0.35) 0 9%, transparent 10%),
+        radial-gradient(circle at 78% 70%, rgba(100, 30, 12, 0.45) 0 8%, transparent 9%),
+        radial-gradient(circle at 35% 30%, #e2754a, #b8481f 55%, #6b2210 100%);
+      box-shadow:
+        inset -50px -30px 70px rgba(0, 0, 0, 0.75),
+        0 0 60px 10px rgba(255, 120, 60, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      #mars { width: 140px; height: 140px; }
+    }
+  </style>
 </head>
 <body>
-  <a class="button" href="index.html">Back</a>
+
+  <div id="sky"></div>
+  <div id="mars"></div>
+  <script>
+    const sky = document.getElementById("sky");
+    for (let i = 0; i < 140; i++) {
+      const s = document.createElement("div");
+      const size = Math.random() * 2 + 1;
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.width = s.style.height = size + "px";
+      s.style.opacity = Math.random() * 0.6 + 0.4;
+      s.style.animationDelay = Math.random() * 3 + "s";
+      sky.appendChild(s);
+    }
+  </script>
 
   <article>
-    <h1>DogWalker</h1>
+    <h1>DogWalker</h1>  <a class="button" href="https://github.com/kadenshin28/Dog-Walker">Repository</a>
+
     <p>A mobile-friendly web app that makes daily walks easier for dog owners. Set up a profile for each of your dogs, and the homepage shows live weather, helpful walking tips, walk tracking, and nearby dog park communities.</p>
 
     <h2>Features</h2>
@@ -23,13 +99,16 @@
       <li>Doggy Network: a sidebar of nearby dog park communities with distances in miles, and a button to find more dog parks in Google Maps.</li>
     </ul>
     <h2>Tech Stack</h2>
-<ul>
-    <li>Node.js and Express (backend)</li>
-    <li>JavaScript, HTML, and CSS (frontend)</li>
-    <li>Open-Meteo API for weather and sunrise/sunset data (no API key required)</li>
-    <li>Browser Geolocation API for GPS walk tracking</li>
-    <li>JSON files for community data (communities.json)</li>
-</ul>
-    </article>
+    <ul>
+      <li>Node.js and Express (backend)</li>
+      <li>JavaScript, HTML, and CSS (frontend)</li>
+      <li>Open-Meteo API for weather and sunrise/sunset data (no API key required)</li>
+      <li>Browser Geolocation API for GPS walk tracking</li>
+      <li>JSON files for community data (communities.json)</li>
+    </ul>
+  </article>
+
+  <a class="button" href="index.html">Back</a>
+
 </body>
 </html>
